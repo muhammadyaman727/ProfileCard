@@ -93,15 +93,19 @@
     <div class="menu" aria-label="More options"><span></span><span></span><span></span></div>
 
     <div class="avatar">
-      <!-- Replace the src below with your own photo, e.g. src="photo.jpg" -->
-      <img alt="Muhammad Yaman" src="data:image/svg+xml;utf8,<svg xmlns='https://drive.google.com/file/d/1IxrfVx-JADPMEMRw-XUBdV7YipbxTHJk/view?usp=sharing' viewBox='0 0 96 96'><rect width='96' height='96' fill='%23cfd8dc'/><circle cx='48' cy='38' r='17' fill='%2390a4ae'/><path d='M12 96c0-22 16-34 36-34s36 12 36 34z' fill='%2390a4ae'/></svg>">
+      <!--
+        Best option: download your photo and use a local file, e.g. src="photo.jpg".
+        The Google Drive link below only works if the file is shared as "Anyone with the link".
+      -->
+      <img id="avatar" alt="Muhammad Yaman"
+           src="https://drive.google.com/thumbnail?id=1IxrfVx-JADPMEMRw-XUBdV7YipbxTHJk&sz=w400">
       <div class="badge">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
       </div>
     </div>
 
     <h2>Muhammad Yaman</h2>
-    <p class="role">BS in computer Science</p>
+    <p class="role">BS in Computer Science</p>
 
     <div class="stats">
       <div class="stat"><small>Projects</small><strong>2</strong></div>
@@ -122,5 +126,14 @@
 
     <button class="btn">View Profile</button>
   </div>
+
+  <script>
+    // Fallback placeholder if the photo fails to load
+    var img = document.getElementById('avatar');
+    img.onerror = function () {
+      this.onerror = null;
+      this.src = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect width='96' height='96' fill='%23cfd8dc'/><circle cx='48' cy='38' r='17' fill='%2390a4ae'/><path d='M12 96c0-22 16-34 36-34s36 12 36 34z' fill='%2390a4ae'/></svg>";
+    };
+  </script>
 </body>
 </html>
